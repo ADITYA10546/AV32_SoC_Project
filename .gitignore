@@ -1,0 +1,6 @@
+*.vvp
+*.vcd
+*.fst
+retire.txt
+__pycache__/
+*.pyc

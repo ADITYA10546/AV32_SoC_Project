@@ -1,0 +1,7 @@
+# AV32 CPU core: technology-independent synthesis (gate-level cell count)
+read_verilog ../rtl/av32_regfile.v ../rtl/av32_alu.v ../rtl/av32_muldiv.v ../rtl/av32_decoder.v
+read_verilog ../rtl/av32_csr.v ../rtl/av32_fetch.v ../rtl/av32_core.v
+synth -top av32_core -flatten
+abc -g AND,NAND,OR,NOR,XOR,XNOR,MUX
+opt_clean
+tee -o ../build/syn_core_generic_stat.txt stat

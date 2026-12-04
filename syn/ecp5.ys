@@ -1,0 +1,11 @@
+# AV32 FPGA synthesis (Lattice ECP5) - Yosys
+read_verilog ../rtl/av32_sync2.v ../rtl/av32_sync_fifo.v ../rtl/av32_rstgen.v
+read_verilog ../rtl/av32_ahbl_ic.v ../rtl/av32_ahbl_mem.v ../rtl/av32_ahb2apb.v ../rtl/av32_apb_mux.v
+read_verilog ../rtl/av32_regfile.v ../rtl/av32_alu.v ../rtl/av32_muldiv.v ../rtl/av32_decoder.v
+read_verilog ../rtl/av32_csr.v ../rtl/av32_fetch.v ../rtl/av32_core.v
+read_verilog ../rtl/av32_gpio.v ../rtl/av32_uart.v ../rtl/av32_spi.v ../rtl/av32_i2c.v
+read_verilog ../rtl/av32_ledc.v ../rtl/av32_timg.v ../rtl/av32_systimer.v ../rtl/av32_intc.v
+read_verilog ../rtl/av32_syscon.v ../rtl/av32_soc.v
+chparam -set ROM_FILE "/home/claude/av32/build/fw_rom.hex" av32_soc
+synth_ecp5 -top av32_soc -json ../build/av32_ecp5.json
+tee -o ../build/syn_ecp5_stat.txt stat
