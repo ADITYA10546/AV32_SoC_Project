@@ -77,3 +77,7 @@ Both test runners expect the testbench compiled as `build/tb.vvp`:
 | 0x3FC8_0000 | SRAM 64 KB |
 | 0x4000_0000 | Boot ROM 16 KB (reset vector) |
 | 0x6000_0000 + n x 0x1000 | UART0, UART1, SPI2, I2C0, GPIO, LEDC, TIMG0, SYSTIMER, INTC, SYSCON |
+
+## License
+
+Released under the MIT License. See [LICENSE](LICENSE).
